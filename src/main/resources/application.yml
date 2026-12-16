@@ -3,9 +3,9 @@ spring:
     name: tourism-app
 
   datasource:
-    url: jdbc:postgresql://localhost:5433/tourismdb
-    username: tourism_user
-    password: tourism_pass
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/tourismdb}
+    username: ${DB_USERNAME:tourism_user}
+    password: ${DB_PASSWORD:tourism_pass}
     driver-class-name: org.postgresql.Driver
     hikari:
       maximum-pool-size: 10
@@ -39,7 +39,7 @@ server:
 
 tourism:
   jwt:
-    secret: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
+    secret: ${JWT_SECRET:404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}
     expiration-ms: 86400000
   weather:
     api-key: ${WEATHER_API_KEY:demo-key}
